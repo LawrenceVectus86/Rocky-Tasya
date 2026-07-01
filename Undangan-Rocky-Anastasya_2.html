@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>The Wedding of Rocky & Anastasya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon-deep:#4A0E1A;
+    --maroon:#7A1B2B;
+    --maroon-light:#A6394A;
+    --cream:#FBF3E6;
+    --cream-dark:#F1E3CC;
+    --gold:#C6A15B;
+    --gold-light:#E4CE9B;
+    --ink:#3A2420;
+    --blush:#E7B7B4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Cormorant Garamond', serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-weight:500;}
+  .script{font-family:'Great Vibes', cursive;}
+  .eyebrow{
+    font-family:'Poppins', sans-serif;
+    letter-spacing:.35em;
+    font-size:.7rem;
+    font-weight:500;
+    text-transform:uppercase;
+  }
+  .display{font-family:'Playfair Display', serif;}
+  img{display:block;max-width:100%;}
+  a{color:inherit;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* ---------- decorative florals ---------- */
+  .corner-floral{position:absolute;width:170px;height:170px;pointer-events:none;opacity:.95;}
+  .corner-floral.tl{top:0;left:0;}
+  .corner-floral.tr{top:0;right:0;transform:scaleX(-1);}
+  .corner-floral.bl{bottom:0;left:0;transform:scaleY(-1);}
+  .corner-floral.br{bottom:0;right:0;transform:scale(-1,-1);}
+  .corner-floral.small{width:110px;height:110px;}
+
+  .petals-canvas{position:fixed;inset:0;pointer-events:none;z-index:9990;}
+
+  /* ---------- COVER ---------- */
+  #cover{
+    position:fixed;inset:0;z-index:9999;
+    background:linear-gradient(160deg,var(--maroon-deep),var(--maroon) 55%,var(--maroon-light));
+    display:flex;align-items:center;justify-content:center;
+    transition:transform 1.1s cubic-bezier(.77,0,.18,1), opacity 1s ease;
+    overflow:hidden;
+  }
+  #cover.opened{transform:translateY(-100%);opacity:.4;pointer-events:none;}
+  #cover .frame{
+    position:relative;
+    width:min(90vw,430px);
+    padding:52px 30px 40px;
+    background:var(--cream);
+    border:1px solid var(--gold);
+    outline:1px solid rgba(198,161,91,.5);
+    outline-offset:8px;
+    text-align:center;
+    box-shadow:0 25px 80px rgba(0,0,0,.45);
+  }
+  .emblem{
+    width:78px;height:78px;margin:0 auto 18px;
+    border:1.5px solid var(--maroon);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Playfair Display', serif;
+    font-size:1.5rem;color:var(--maroon);
+    position:relative;
+  }
+  .emblem::before{
+    content:"";position:absolute;inset:6px;
+    border:1px solid var(--gold);border-radius:50%;
+  }
+  #cover .eyebrow{color:var(--maroon-light);margin-bottom:6px;}
+  #cover h1{
+    font-size:clamp(2.6rem,10vw,3.6rem);
+    color:var(--maroon-deep);
+    line-height:1;
+    margin:6px 0 14px;
+  }
+  #cover .date{
+    font-family:'Poppins',sans-serif;
+    font-size:.85rem;letter-spacing:.12em;
+    color:var(--ink);margin-bottom:22px;
+  }
+  #cover .divider{
+    width:70px;height:1px;background:var(--gold);
+    margin:0 auto 22px;position:relative;
+  }
+  #cover .divider::before{
+    content:"❖";position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-50%);
+    background:var(--cream);padding:0 10px;
+    color:var(--gold);font-size:.8rem;
+  }
+  #cover .to-label{font-family:'Poppins',sans-serif;font-size:.75rem;letter-spacing:.05em;color:#8a6f5a;margin-bottom:4px;}
+  #guestName{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;font-size:1.4rem;color:var(--maroon-deep);
+    min-height:1.6em;margin-bottom:28px;
+  }
+  #openBtn{
+    background:var(--maroon);color:var(--cream);
+    border:1px solid var(--maroon);
+    padding:13px 34px;
+    font-family:'Poppins',sans-serif;font-size:.75rem;
+    letter-spacing:.2em;text-transform:uppercase;
+    transition:all .35s ease;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  #openBtn:hover{background:var(--cream);color:var(--maroon);}
+  #openBtn svg{width:14px;height:14px;transition:transform .4s;}
+  #openBtn:hover svg{transform:translateY(3px);}
+
+  /* ---------- SECTIONS ---------- */
+  section{position:relative;padding:90px 22px;overflow:hidden;}
+  .max{max-width:900px;margin:0 auto;position:relative;z-index:2;}
+  .center{text-align:center;}
+
+  .flourish-divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 0;color:var(--gold);}
+  .flourish-divider .line{width:56px;height:1px;background:var(--gold);}
+
+  /* HERO */
+  #hero{padding:0;height:100vh;min-height:600px;position:relative;}
+  #hero .photo-wrap{position:absolute;inset:0;}
+  #hero img{width:100%;height:100%;object-fit:cover;}
+  #hero .overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(74,14,26,.15) 0%,rgba(74,14,26,.45) 60%,rgba(74,14,26,.85) 100%);
+  }
+  #hero .content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:64px;color:var(--cream);text-align:center;z-index:3;}
+  #hero .eyebrow{color:var(--gold-light);}
+  #hero h1{font-size:clamp(2.8rem,8vw,4.6rem);margin:10px 0 8px;}
+  #hero .subtext{font-family:'Poppins',sans-serif;font-size:.8rem;letter-spacing:.15em;color:var(--cream-dark);}
+
+  /* QUOTE */
+  #verse{background:var(--cream);}
+  #verse blockquote{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;font-size:clamp(1.2rem,2.6vw,1.55rem);
+    line-height:1.7;color:var(--maroon-deep);
+    max-width:640px;margin:0 auto;
+  }
+
+  /* COUPLE */
+  #couple{background:var(--cream-dark);}
+  .couple-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;max-width:760px;margin:40px auto 0;}
+  .couple-card{text-align:center;}
+  .couple-card .emblem{margin-bottom:16px;}
+  .couple-card h2{font-family:'Great Vibes',cursive;font-size:2.6rem;color:var(--maroon-deep);}
+  .couple-card .role{font-family:'Poppins',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--maroon-light);margin:6px 0 12px;}
+  .couple-card p{font-size:1.05rem;color:var(--ink);line-height:1.6;}
+  .amp{font-family:'Great Vibes',cursive;font-size:2.4rem;color:var(--gold);}
+  @media(max-width:640px){.couple-grid{grid-template-columns:1fr;}.amp{transform:rotate(90deg);margin:6px 0;}}
+
+  /* COUNTDOWN */
+  #countdown{background:linear-gradient(160deg,var(--maroon-deep),var(--maroon));color:var(--cream);}
+  #countdown .eyebrow{color:var(--gold-light);}
+  #countdown h2{font-family:'Great Vibes',cursive;font-size:2.6rem;margin:8px 0 30px;color:var(--cream);}
+  .cd-grid{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+  .cd-box{
+    width:88px;padding:18px 0;
+    border:1px solid var(--gold);
+    background:rgba(255,255,255,.04);
+  }
+  .cd-box .num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold-light);}
+  .cd-box .lab{font-family:'Poppins',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-top:6px;color:var(--cream-dark);}
+
+  /* EVENTS */
+  #events{background:var(--cream);}
+  .ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:820px;margin:40px auto 0;}
+  @media(max-width:640px){.ev-grid{grid-template-columns:1fr;}}
+  .ev-card{
+    background:var(--cream-dark);
+    border:1px solid var(--gold-light);
+    padding:34px 26px;text-align:center;
+    position:relative;
+  }
+  .ev-card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(198,161,91,.5);pointer-events:none;}
+  .ev-card .eyebrow{color:var(--maroon-light);}
+  .ev-card h3{font-family:'Playfair Display',serif;color:var(--maroon-deep);font-size:1.4rem;margin:10px 0 14px;}
+  .ev-card .time{font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:600;color:var(--maroon);margin-bottom:6px;}
+  .ev-card .place{font-weight:600;font-size:1.15rem;margin-bottom:2px;}
+  .ev-card .addr{font-size:.98rem;color:#6b5548;margin-bottom:18px;}
+  .maps-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Poppins',sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--maroon);border:1px solid var(--maroon);padding:10px 20px;
+    transition:.3s;
+  }
+  .maps-btn:hover{background:var(--maroon);color:var(--cream);}
+
+  /* GALLERY */
+  #gallery{background:var(--cream-dark);}
+  .gal-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+    max-width:900px;margin:40px auto 0;
+  }
+  @media(max-width:760px){.gal-grid{grid-template-columns:repeat(2,1fr);}}
+  .gal-item{
+    aspect-ratio:1/1.15;overflow:hidden;position:relative;cursor:pointer;
+    border:1px solid var(--gold-light);
+  }
+  .gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .gal-item:hover img{transform:scale(1.08);}
+  .gal-item .ph-fallback{
+    width:100%;height:100%;
+    background:linear-gradient(160deg,var(--maroon-light),var(--maroon));
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:var(--cream-dark);font-family:'Poppins',sans-serif;font-size:.7rem;letter-spacing:.1em;
+    text-align:center;gap:6px;
+  }
+  .gal-item .ph-fallback .n{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold-light);}
+
+  /* LIGHTBOX */
+  #lightbox{position:fixed;inset:0;background:rgba(30,8,14,.92);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;}
+  #lightbox.show{display:flex;}
+  #lightbox img{max-width:92vw;max-height:86vh;object-fit:contain;border:2px solid var(--gold);}
+  #lightbox .close{position:absolute;top:22px;right:30px;color:var(--cream);font-size:2rem;background:none;border:none;}
+
+  /* GIFT */
+  #gift{background:linear-gradient(160deg,var(--maroon-deep),var(--maroon));color:var(--cream);}
+  #gift .eyebrow{color:var(--gold-light);}
+  #gift h2{font-family:'Great Vibes',cursive;font-size:2.6rem;margin:8px 0 12px;}
+  #gift .desc{max-width:520px;margin:0 auto 34px;color:var(--cream-dark);font-size:1.05rem;}
+  .bank-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:640px;margin:0 auto;}
+  @media(max-width:640px){.bank-grid{grid-template-columns:1fr;}}
+  .bank-card{
+    background:rgba(255,255,255,.06);
+    border:1px solid var(--gold);
+    padding:26px 20px;text-align:center;
+  }
+  .bank-card .bank-name{font-family:'Poppins',sans-serif;font-size:.7rem;letter-spacing:.2em;color:var(--gold-light);margin-bottom:10px;}
+  .bank-card .acc-no{font-family:'Playfair Display',serif;font-size:1.35rem;letter-spacing:.05em;margin-bottom:6px;}
+  .bank-card .acc-name{font-size:1rem;color:var(--cream-dark);margin-bottom:16px;}
+  .copy-btn{
+    font-family:'Poppins',sans-serif;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+    background:none;border:1px solid var(--gold);color:var(--gold-light);padding:8px 16px;transition:.3s;
+  }
+  .copy-btn:hover{background:var(--gold);color:var(--maroon-deep);}
+
+  /* CLOSING */
+  #closing{background:var(--cream);text-align:center;}
+  #closing p.msg{max-width:600px;margin:0 auto 26px;font-size:1.1rem;line-height:1.8;color:var(--ink);}
+  #closing .families{display:flex;justify-content:center;gap:60px;flex-wrap:wrap;margin-bottom:28px;font-family:'Poppins',sans-serif;font-size:.85rem;color:#6b5548;line-height:1.6;}
+  #closing .families b{display:block;color:var(--maroon-deep);font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;}
+  #closing .sign{font-family:'Great Vibes',cursive;font-size:3.2rem;color:var(--maroon-deep);margin:14px 0 6px;}
+  #closing .thanks{font-family:'Poppins',sans-serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);}
+
+  footer{background:var(--maroon-deep);color:var(--cream-dark);text-align:center;padding:24px;font-family:'Poppins',sans-serif;font-size:.68rem;letter-spacing:.1em;}
+
+  /* MUSIC TOGGLE */
+  #musicToggle{
+    position:fixed;bottom:20px;right:20px;z-index:9998;
+    width:48px;height:48px;border-radius:50%;
+    background:var(--maroon);border:1px solid var(--gold);color:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 20px rgba(0,0,0,.3);
+  }
+  #musicToggle svg{width:20px;height:20px;}
+  #musicToggle.playing svg .bar{animation:bounce 1s infinite ease-in-out;}
+  #musicToggle .bar:nth-child(2){animation-delay:.15s;}
+  #musicToggle .bar:nth-child(3){animation-delay:.3s;}
+  @keyframes bounce{0%,100%{transform:scaleY(.4);}50%{transform:scaleY(1);}}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease, transform .9s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<canvas class="petals-canvas" id="petals"></canvas>
+
+<!-- ===================== COVER ===================== -->
+<div id="cover">
+  <svg class="corner-floral tl" viewBox="0 0 170 170"><use href="#floralSprite"/></svg>
+  <svg class="corner-floral br" viewBox="0 0 170 170"><use href="#floralSprite"/></svg>
+  <div class="frame">
+    <div class="emblem">R&A</div>
+    <div class="eyebrow">The Wedding Of</div>
+    <h1 class="script">Rocky &amp; Anastasya</h1>
+    <div class="date">SABTU, 01 AGUSTUS 2026</div>
+    <div class="divider"></div>
+    <div class="to-label">Kepada Yth. Bapak/Ibu/Saudara/i</div>
+    <div id="guestName">Tamu Undangan</div>
+    <button id="openBtn">Buka Undangan
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- shared floral sprite (reused via <use>) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="floralSprite">
+      <path d="M0,0 C40,10 55,45 30,80 C15,60 0,40 0,0 Z" fill="#7A1B2B" opacity=".9"/>
+      <path d="M0,0 C60,0 100,20 110,55 C80,50 45,35 0,0 Z" fill="#A6394A" opacity=".85"/>
+      <circle cx="34" cy="30" r="13" fill="#E7B7B4"/>
+      <circle cx="52" cy="18" r="9" fill="#F1E3CC"/>
+      <circle cx="20" cy="50" r="9" fill="#C6A15B" opacity=".8"/>
+      <path d="M60,60 C90,55 130,70 150,100" stroke="#5c7a4f" stroke-width="3" fill="none"/>
+      <ellipse cx="95" cy="72" rx="10" ry="5" fill="#7a9068" transform="rotate(30 95 72)"/>
+      <ellipse cx="120" cy="88" rx="10" ry="5" fill="#7a9068" transform="rotate(50 120 88)"/>
+      <circle cx="150" cy="105" r="5" fill="#E7B7B4"/>
+      <circle cx="160" cy="118" r="4" fill="#C6A15B"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <div class="photo-wrap">
+    <img src="img/Rocky &amp; Tasya (1).jpeg" alt="Rocky & Anastasya"
+         onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph-fallback',style:'width:100%;height:100%;background:linear-gradient(160deg,#A6394A,#4A0E1A);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#F1E3CC;font-family:Poppins,sans-serif;gap:10px;',innerHTML:'<div style=\'font-family:\'\'Playfair Display\'\',serif;font-size:2.4rem;color:#E4CE9B;\'>R &amp; A</div><div style=\'font-size:.7rem;letter-spacing:.2em;\'>FOTO img/Rocky &amp; Tasya (1).jpeg TIDAK DITEMUKAN</div>'}))">
+  </div>
+  <div class="overlay"></div>
+  <div class="content">
+    <div class="eyebrow">The Wedding Of</div>
+    <h1 class="script">Rocky &amp; Anastasya</h1>
+    <div class="subtext">SABTU · 01 AGUSTUS 2026 · MAKASSAR</div>
+  </div>
+</section>
+
+<!-- ===================== VERSE / QUOTE ===================== -->
+<section id="verse">
+  <svg class="corner-floral small tl" viewBox="0 0 170 170" style="opacity:.5"><use href="#floralSprite"/></svg>
+  <svg class="corner-floral small br" viewBox="0 0 170 170" style="opacity:.5"><use href="#floralSprite"/></svg>
+  <div class="max center reveal">
+    <blockquote>
+      Tuhan membuat segala sesuatu indah pada waktunya. Indah saat Dia mempertemukan,
+      indah saat Dia menumbuhkan kasih, dan indah saat Dia mempersatukan putra-putri kami
+      dalam suatu ikatan pernikahan Kudus.
+    </blockquote>
+    <div class="flourish-divider"><div class="line"></div>❖<div class="line"></div></div>
+  </div>
+</section>
+
+<!-- ===================== COUPLE ===================== -->
+<section id="couple">
+  <div class="max reveal">
+    <div class="couple-grid">
+      <div class="couple-card">
+        <div class="emblem">RS</div>
+        <h2>Rocky Siwa</h2>
+        <div class="role">Putra Pertama</div>
+        <p>Putra dari<br>Tn. Kaleb Siwa &amp;<br>Ny. Sui Ing</p>
+      </div>
+      <div class="amp">&amp;</div>
+      <div class="couple-card">
+        <div class="emblem">AH</div>
+        <h2>Anastasya Hiola</h2>
+        <div class="role">Putri Pertama</div>
+        <p>Putri dari<br>Tn. Wempy Hiola &amp;<br>Ny. Darma Gadi</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COUNTDOWN ===================== -->
+<section id="countdown">
+  <svg class="corner-floral small tl" viewBox="0 0 170 170" style="opacity:.35"><use href="#floralSprite"/></svg>
+  <svg class="corner-floral small br" viewBox="0 0 170 170" style="opacity:.35"><use href="#floralSprite"/></svg>
+  <div class="max center reveal">
+    <div class="eyebrow">Menghitung Hari Menuju</div>
+    <h2>Hari Bahagia Kami</h2>
+    <div class="cd-grid">
+      <div class="cd-box"><div class="num" id="cd-days">00</div><div class="lab">Hari</div></div>
+      <div class="cd-box"><div class="num" id="cd-hours">00</div><div class="lab">Jam</div></div>
+      <div class="cd-box"><div class="num" id="cd-mins">00</div><div class="lab">Menit</div></div>
+      <div class="cd-box"><div class="num" id="cd-secs">00</div><div class="lab">Detik</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EVENTS ===================== -->
+<section id="events">
+  <div class="max center reveal">
+    <div class="eyebrow" style="color:var(--maroon-light)">Rangkaian Acara</div>
+    <h2 class="display" style="color:var(--maroon-deep);font-size:1.8rem;margin:8px 0 6px;">Sabtu, 01 Agustus 2026</h2>
+    <div class="flourish-divider"><div class="line"></div>❖<div class="line"></div></div>
+    <div class="ev-grid">
+      <div class="ev-card">
+        <div class="eyebrow">Pemberkatan</div>
+        <h3>Pukul 11.00 WIB &ndash; Selesai</h3>
+        <div class="place">GPT Petra Makassar</div>
+        <div class="addr">Jl. Sungai Saddang Lama No. 32</div>
+        <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=GPT+Petra+Makassar+Jl+Sungai+Saddang+Lama+No+32" target="_blank" rel="noopener">Lihat Lokasi</a>
+      </div>
+      <div class="ev-card">
+        <div class="eyebrow">Resepsi</div>
+        <h3>Pukul 18.30 WIB &ndash; Selesai</h3>
+        <div class="place">Bambuden I, Lt 2 Room Raffles</div>
+        <div class="addr">Jl. Gunung Latimojong No. 55</div>
+        <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Bambuden+I+Jl+Gunung+Latimojong+No+55+Makassar" target="_blank" rel="noopener">Lihat Lokasi</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section id="gallery">
+  <div class="max center reveal">
+    <div class="eyebrow" style="color:var(--maroon-light)">Our Moments</div>
+    <h2 class="script" style="color:var(--maroon-deep);font-size:2.6rem;margin:6px 0 6px;">Galeri Kami</h2>
+    <div class="flourish-divider" style="margin-bottom:10px;"><div class="line"></div>❖<div class="line"></div></div>
+    <div class="gal-grid" id="galGrid"></div>
+  </div>
+</section>
+
+<div id="lightbox">
+  <button class="close" onclick="closeLightbox()">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- ===================== GIFT ===================== -->
+<section id="gift">
+  <svg class="corner-floral small tl" viewBox="0 0 170 170" style="opacity:.35"><use href="#floralSprite"/></svg>
+  <svg class="corner-floral small br" viewBox="0 0 170 170" style="opacity:.35"><use href="#floralSprite"/></svg>
+  <div class="max center reveal">
+    <div class="eyebrow">Wedding Gift</div>
+    <h2>Tanda Kasih</h2>
+    <p class="desc">Doa restu Bapak/Ibu/Saudara/i adalah karunia terindah bagi kami. Namun jika ingin memberi tanda kasih, kami sediakan nomor rekening berikut.</p>
+    <div class="bank-grid">
+      <div class="bank-card">
+        <div class="bank-name">BANK BCA</div>
+        <div class="acc-no" id="acc1">0263893198</div>
+        <div class="acc-name">a.n. Anastasya Hiyola</div>
+        <button class="copy-btn" onclick="copyAcc('acc1',this)">Salin Nomor</button>
+      </div>
+      <div class="bank-card">
+        <div class="bank-name">BANK BCA</div>
+        <div class="acc-no" id="acc2">7055405123</div>
+        <div class="acc-name">a.n. Rocky</div>
+        <button class="copy-btn" onclick="copyAcc('acc2',this)">Salin Nomor</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CLOSING ===================== -->
+<section id="closing">
+  <svg class="corner-floral tl" viewBox="0 0 170 170"><use href="#floralSprite"/></svg>
+  <svg class="corner-floral br" viewBox="0 0 170 170"><use href="#floralSprite"/></svg>
+  <div class="max reveal">
+    <p class="msg">
+      &ldquo;Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah,
+      tidak boleh diceraikan manusia.&rdquo; &mdash; Matius 19:5&ndash;6
+    </p>
+    <p class="msg">
+      Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan
+      doa restu kepada kedua putra-putri kami. Atas kehadiran dan doa restunya kami ucapkan terima kasih.
+    </p>
+    <div class="families">
+      <div><b>Kel. Tn. Kaleb Siwa</b>Ny. Sui Ing</div>
+      <div><b>Kel. Tn. Wempy Hiola</b>Ny. Darma Gadi</div>
+    </div>
+    <div class="eyebrow" style="color:var(--gold)">Kami Yang Berbahagia</div>
+    <div class="sign">Rocky &amp; Tasya</div>
+    <div class="thanks">Mohon Maaf Apabila Ada Kesalahan Dalam Penulisan Nama &amp; Gelar</div>
+  </div>
+</section>
+
+<footer>Made with love &middot; Rocky &amp; Anastasya &middot; 01.08.2026</footer>
+
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+<button id="musicToggle" aria-label="Toggle music">
+  <svg viewBox="0 0 24 24" fill="currentColor"><rect class="bar" x="4" y="9" width="3" height="6" rx="1"/><rect class="bar" x="10.5" y="6" width="3" height="12" rx="1"/><rect class="bar" x="17" y="10" width="3" height="4" rx="1"/></svg>
+</button>
+
+<script>
+/* ---------------- Guest name from URL ?to= ---------------- */
+const params = new URLSearchParams(window.location.search);
+const guest = params.get('to');
+if(guest){ document.getElementById('guestName').textContent = decodeURIComponent(guest.replace(/\+/g,' ')); }
+
+/* ---------------- Gallery: render 8 slots with graceful fallback ---------------- */
+const galGrid = document.getElementById('galGrid');
+for(let i=2;i<=9;i++){
+  const src = `img/Rocky & Tasya (${i}).jpeg`;
+  const item = document.createElement('div');
+  item.className = 'gal-item';
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = `Momen ${i-1}`;
+  img.onerror = function(){
+    this.parentElement.innerHTML = `<div class="ph-fallback"><div class="n">${String(i-1).padStart(2,'0')}</div><div>FOTO ${i} TIDAK DITEMUKAN</div></div>`;
+  };
+  item.appendChild(img);
+  item.onclick = () => openLightbox(src);
+  galGrid.appendChild(item);
+}
+function openLightbox(src){
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  lbImg.src = src;
+  lb.classList.add('show');
+}
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('show'); }
+document.getElementById('lightbox').addEventListener('click', e=>{ if(e.target.id==='lightbox') closeLightbox(); });
+
+/* ---------------- Cover open ---------------- */
+document.getElementById('openBtn').addEventListener('click', ()=>{
+  document.getElementById('cover').classList.add('opened');
+  document.body.style.overflow = 'auto';
+  startMusic();
+});
+document.body.style.overflow = 'hidden';
+
+/* ---------------- Countdown ---------------- */
+const target = new Date('2026-08-01T11:00:00+08:00').getTime();
+function tickCountdown(){
+  const now = Date.now();
+  let diff = target - now;
+  if(diff < 0) diff = 0;
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+}
+tickCountdown();
+setInterval(tickCountdown,1000);
+
+/* ---------------- Copy account number ---------------- */
+function copyAcc(id, btn){
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const old = btn.textContent;
+    btn.textContent = 'Tersalin!';
+    setTimeout(()=>btn.textContent = old, 1500);
+  }).catch(()=>{ alert('Nomor rekening: ' + text); });
+}
+
+/* ---------------- Scroll reveal ---------------- */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+},{threshold:.15});
+revealEls.forEach(el=>io.observe(el));
+
+/* ---------------- Falling petals ambient animation ---------------- */
+const canvas = document.getElementById('petals');
+const ctx = canvas.getContext('2d');
+function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+const petals = Array.from({length:22}, ()=>({
+  x: Math.random()*window.innerWidth,
+  y: Math.random()*window.innerHeight,
+  r: 4+Math.random()*5,
+  speed: .4+Math.random()*.8,
+  drift: Math.random()*1-.5,
+  angle: Math.random()*Math.PI*2,
+  spin: (Math.random()-.5)*.02,
+  color: Math.random()>.5 ? 'rgba(167,57,74,0.55)' : 'rgba(198,161,91,0.5)'
+}));
+function drawPetals(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  petals.forEach(p=>{
+    p.y += p.speed; p.x += p.drift; p.angle += p.spin;
+    if(p.y > window.innerHeight+10){ p.y = -10; p.x = Math.random()*window.innerWidth; }
+    ctx.save();
+    ctx.translate(p.x,p.y); ctx.rotate(p.angle);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.ellipse(0,0,p.r,p.r*.6,0,0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  });
+  requestAnimationFrame(drawPetals);
+}
+drawPetals();
+
+/* ---------------- Background music (user's own MP3 file) ---------------- */
+const bgMusic = document.getElementById('bgMusic');
+let musicPlaying = false;
+bgMusic.volume = 0.55;
+
+function startMusic(){
+  bgMusic.play().then(()=>{
+    musicPlaying = true;
+    document.getElementById('musicToggle').classList.add('playing');
+  }).catch(()=>{
+    // Autoplay blocked by browser - user can tap the music button manually
+    musicPlaying = false;
+    document.getElementById('musicToggle').classList.remove('playing');
+  });
+}
+function stopMusic(){
+  bgMusic.pause();
+  musicPlaying = false;
+  document.getElementById('musicToggle').classList.remove('playing');
+}
+document.getElementById('musicToggle').addEventListener('click', ()=>{
+  if(musicPlaying) stopMusic(); else startMusic();
+});
+</script>
+</body>
+</html>
