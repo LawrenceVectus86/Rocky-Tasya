@@ -545,6 +545,20 @@ function tickCountdown(){
 tickCountdown();
 setInterval(tickCountdown,1000);
 
+document.getElementById("guestName").innerHTML = `
+    ${guest}
+    <br>
+    <small style="
+        display:block;
+        margin-top:8px;
+        font-size:15px;
+        font-family:Poppins,sans-serif;
+        color:#7A1B2B;
+    ">
+        Meja ${table} • Berlaku untuk ${valid} Orang
+    </small>
+`;
+
 /* ---------------- Copy account number ---------------- */
 function copyAcc(id, btn){
   const text = document.getElementById(id).textContent;
