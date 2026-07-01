@@ -434,17 +434,18 @@
     <h2>Tanda Kasih</h2>
     <p class="desc">Doa restu Bapak/Ibu/Saudara/i adalah karunia terindah bagi kami. Namun jika ingin memberi tanda kasih, kami sediakan nomor rekening berikut.</p>
     <div class="bank-grid">
-      <div class="bank-card">
-        <div class="bank-name">BANK BCA</div>
-        <div class="acc-no" id="acc1">0263893198</div>
-        <div class="acc-name">a.n. Anastasya Hiyola</div>
-        <button class="copy-btn" onclick="copyAcc('acc1',this)">Salin Nomor</button>
-      </div>
+      
       <div class="bank-card">
         <div class="bank-name">BANK BCA</div>
         <div class="acc-no" id="acc2">7055405123</div>
         <div class="acc-name">a.n. Rocky</div>
         <button class="copy-btn" onclick="copyAcc('acc2',this)">Salin Nomor</button>
+      </div>
+      <div class="bank-card">
+        <div class="bank-name">BANK BCA</div>
+        <div class="acc-no" id="acc1">0263893198</div>
+        <div class="acc-name">a.n. Anastasya Hiyola</div>
+        <button class="copy-btn" onclick="copyAcc('acc1',this)">Salin Nomor</button>
       </div>
     </div>
   </div>
@@ -482,10 +483,16 @@
 </button>
 
 <script>
-/* ---------------- Guest name from URL ?to= ---------------- */
-const params = new URLSearchParams(window.location.search);
-const guest = params.get('to');
-if(guest){ document.getElementById('guestName').textContent = decodeURIComponent(guest.replace(/\+/g,' ')); }
+
+  const params = new URLSearchParams(location.search);
+
+const guest = params.get("to") || "Tamu Undangan";
+const table = params.get("table") || "-";
+const valid = params.get("valid") || "1";
+// /* ---------------- Guest name from URL ?to= ---------------- */
+// const params = new URLSearchParams(window.location.search);
+// const guest = params.get('to');
+// if(guest){ document.getElementById('guestName').textContent = decodeURIComponent(guest.replace(/\+/g,' ')); }
 
 /* ---------------- Gallery: render 8 slots with graceful fallback ---------------- */
 const galGrid = document.getElementById('galGrid');
@@ -610,6 +617,9 @@ function stopMusic(){
 document.getElementById('musicToggle').addEventListener('click', ()=>{
   if(musicPlaying) stopMusic(); else startMusic();
 });
+
+
 </script>
+<script src="invitation.js"></script>
 </body>
 </html>

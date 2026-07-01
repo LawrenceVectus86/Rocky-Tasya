@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Wedding Invitation Link Generator</title>
+
+<link rel="stylesheet" href="generator.css">
+
+</head>
+<body>
+
+<div class="card">
+
+<h2>Wedding Invitation Generator</h2>
+
+<label>Nama Tamu</label>
+<input type="text" id="guest">
+
+<label>Nomor Meja</label>
+<input type="text" id="table">
+
+<label>Valid Untuk</label>
+<input type="number" id="valid" value="2">
+
+<label>URL Website</label>
+<input type="text" id="base"
+value="https://domainanda.com/index.html">
+
+<button onclick="generate()">Generate Link</button>
+
+<textarea id="result"></textarea>
+
+<button onclick="copy()">Copy Link</button>
+
+</div>
+
+<script src="generator.js"></script>
+
+</body>
+</html>

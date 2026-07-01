@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator Link Undangan - Rocky & Anastasya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500;600&family=Cormorant+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon-deep:#4A0E1A; --maroon:#7A1B2B; --maroon-light:#A6394A;
+    --cream:#FBF3E6; --cream-dark:#F1E3CC; --gold:#C6A15B; --ink:#3A2420;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Poppins',sans-serif;background:var(--cream-dark);color:var(--ink);padding:24px;}
+  .wrap{max-width:720px;margin:0 auto;}
+  header{text-align:center;margin-bottom:28px;}
+  header .eyebrow{letter-spacing:.3em;font-size:.7rem;color:var(--maroon-light);text-transform:uppercase;}
+  header h1{font-family:'Playfair Display',serif;color:var(--maroon-deep);font-size:1.7rem;margin:8px 0 4px;}
+  header p{font-family:'Cormorant Garamond',serif;font-style:italic;color:#6b5548;}
+
+  .card{background:var(--cream);border:1px solid var(--gold);padding:26px;margin-bottom:20px;}
+  label{display:block;font-size:.75rem;letter-spacing:.05em;color:var(--maroon-deep);font-weight:600;margin-bottom:8px;text-transform:uppercase;}
+  input[type=text], textarea{
+    width:100%;font-family:'Cormorant Garamond',serif;font-size:1.05rem;
+    padding:12px 14px;border:1px solid var(--gold);background:#fff;color:var(--ink);
+  }
+  textarea{min-height:180px;resize:vertical;line-height:1.6;}
+  small.hint{display:block;margin-top:6px;color:#8a6f5a;font-size:.75rem;}
+
+  button.generate{
+    margin-top:16px;background:var(--maroon);color:var(--cream);border:1px solid var(--maroon);
+    padding:13px 28px;font-family:'Poppins',sans-serif;font-size:.75rem;letter-spacing:.15em;
+    text-transform:uppercase;transition:.3s;
+  }
+  button.generate:hover{background:var(--cream);color:var(--maroon);}
+
+  #results{margin-top:6px;}
+  .result-item{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:14px 16px;border-bottom:1px solid var(--cream-dark);
+  }
+  .result-item .name{flex:1 1 160px;font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--maroon-deep);font-weight:600;}
+  .result-item .link{
+    flex:2 1 260px;font-size:.8rem;color:#6b5548;word-break:break-all;
+    background:var(--cream-dark);padding:8px 10px;border:1px solid var(--gold);
+  }
+  .btn-row{display:flex;gap:6px;flex:0 0 auto;}
+  .mini-btn{
+    font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;
+    border:1px solid var(--maroon);color:var(--maroon);background:none;
+    padding:8px 12px;white-space:nowrap;transition:.25s;
+  }
+  .mini-btn:hover{background:var(--maroon);color:var(--cream);}
+  .mini-btn.wa{border-color:#25D366;color:#128C4B;}
+  .mini-btn.wa:hover{background:#25D366;color:#fff;}
+
+  #emptyState{color:#8a6f5a;font-family:'Cormorant Garamond',serif;font-style:italic;text-align:center;padding:20px 0;}
+
+  footer{text-align:center;font-size:.7rem;color:#a08d7a;margin-top:24px;letter-spacing:.05em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Alat Bantu Panitia</div>
+    <h1>Generator Link Undangan</h1>
+    <p>Rocky &amp; Anastasya &middot; 01 Agustus 2026</p>
+  </header>
+
+  <div class="card">
+    <label for="baseUrl">1. Link Undangan yang Sudah Online</label>
+    <input type="text" id="baseUrl" placeholder="https://namadomainkamu.com/undangan.html" value="">
+    <small class="hint">Tempel link undangan kamu yang sudah di-hosting (Netlify/GitHub Pages/dll). Belum di-hosting? Bisa tanya saya caranya.</small>
+  </div>
+
+  <div class="card">
+    <label for="guestList">2. Daftar Nama Tamu (satu nama per baris)</label>
+    <textarea id="guestList" placeholder="Bapak Andi Wijaya
+    Ibu Sarah &amp; Keluarga
+    Keluarga Besar Tan
+    Saudara Budi Santoso"></textarea>
+    <label for="tableNumber">2. Nomor Meja</label>
+    <input type="text" id="tableNumber" placeholder="Contoh: A01">
+
+    <label for="validFor" style="margin-top:18px;">3. Valid For (Jumlah Orang)</label>
+    <input type="text" id="validFor" placeholder="Contoh: 2 Orang" value="2">
+    <small class="hint">Tulis satu nama tamu per baris. Baris kosong akan dilewati otomatis.</small>
+    <button class="generate" onclick="generateLinks()">Buat Semua Link</button>
+  </div>
+
+  <div class="card">
+    <label style="margin-bottom:14px;">3. Hasil Link per Tamu</label>
+    <div id="results"><div id="emptyState">Link akan muncul di sini setelah kamu klik "Buat Semua Link"</div></div>
+  </div>
+
+  <footer>Setiap link otomatis menampilkan nama tamu di halaman sampul undangan.</footer>
+</div>
+
+<script>
+function generateLinks(){
+
+  const base = document.getElementById('baseUrl').value.trim();
+  const table = document.getElementById('tableNumber').value.trim();
+  const valid = document.getElementById('validFor').value.trim();
+
+  const raw = document.getElementById('guestList').value;
+  const names = raw.split('\n').map(n=>n.trim()).filter(n=>n.length>0);
+
+  const results = document.getElementById('results');
+  results.innerHTML='';
+
+  if(!base){
+    results.innerHTML='<div id="emptyState">Isi dulu link undangan.</div>';
+    return;
+  }
+
+  if(names.length===0){
+    results.innerHTML='<div id="emptyState">Isi daftar nama tamu.</div>';
+    return;
+  }
+
+  names.forEach(name=>{
+
+    const link =
+      `${base}${base.includes('?')?'&':'?'}to=${encodeURIComponent(name)}&table=${encodeURIComponent(table)}&valid=${encodeURIComponent(valid)}`;
+
+    const waText = encodeURIComponent(
+`Yth. ${name},
+
+Dengan penuh sukacita kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami.
+
+Rocky & Anastasya
+Sabtu, 01 Agustus 2026
+
+Nomor Meja : ${table}
+Berlaku Untuk : ${valid} Orang
+
+Undangan Digital:
+${link}
+
+Terima kasih 🙏`
+    );
+
+    const item=document.createElement('div');
+    item.className='result-item';
+
+    item.innerHTML=`
+      <div class="name">
+        ${name}<br>
+        <small>Meja ${table} • ${valid} Orang</small>
+      </div>
+
+      <div class="link">${link}</div>
+
+      <div class="btn-row">
+        <button class="mini-btn"
+            onclick="copyLink(this)"
+            data-link="${link}">
+            Salin
+        </button>
+
+        <a class="mini-btn wa"
+           href="https://wa.me/?text=${waText}"
+           target="_blank">
+           Kirim WA
+        </a>
+      </div>
+    `;
+
+    results.appendChild(item);
+
+  });
+
+}
+</script>
+</body>
+</html>
